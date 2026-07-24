@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes — farms near you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">
+    <span class="issue">Vol. I</span>
+    <span class="dot">·</span>
+    <span id="today-date">—</span>
+  </div>
+  <h1 class="wordmark">Field <em>Notes</em></h1>
+  <p class="tagline">A quiet index of small farms, seasonal produce, and where to find them. Wherever you happen to be standing.</p>
+</header>
+
+<main>
+
+  <section class="locate" id="locate">
+    <div class="locate-inner">
+      <p class="kicker">Step one</p>
+      <h2>Tell us where you are.</h2>
+      <p class="lede">We use your location once, in the browser, to find nearby farms and figure out what's in season. Nothing is stored.</p>
+      <button id="locate-btn" class="btn-primary">Use my location</button>
+      <p class="or">or</p>
+      <form id="manual-form" class="manual">
+        <input id="manual-input" type="text" placeholder="City, state or ZIP" autocomplete="off">
+        <button type="submit" class="btn-secondary">Search</button>
+      </form>
+      <p class="status" id="status"></p>
+    </div>
+  </section>
+
+  <section class="results hidden" id="results">
+
+    <div class="where">
+      <p class="kicker">You are in</p>
+      <h2 id="place-name">—</h2>
+      <p class="climate" id="climate-note">—</p>
+    </div>
+
+    <hr class="rule">
+
+    <div class="season">
+      <div class="season-head">
+        <p class="kicker">In season</p>
+        <h3 id="season-month">This month</h3>
+      </div>
+      <ul class="produce" id="produce-list"></ul>
+    </div>
+
+    <hr class="rule">
+
+    <div class="farms">
+      <div class="farms-head">
+        <p class="kicker">Nearby</p>
+        <h3>Farms, farm shops &amp; markets</h3>
+        <p class="count" id="farm-count">—</p>
+      </div>
+      <ol class="farm-list" id="farm-list"></ol>
+      <p class="empty hidden" id="empty">No farms in our index within 40 miles. Try widening the search or a nearby city.</p>
+    </div>
+
+    <div class="actions">
+      <button id="again" class="btn-secondary">Search another place</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>Data via OpenStreetMap contributors &amp; Open-Meteo. Made with a light touch.</p>
+</footer>
+
+<script src="seasonal.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
